@@ -1,0 +1,13 @@
+gradio
+langgraph
+langchain<1.0
+langchain-community
+langchain-text-splitters
+langchain-ibm
+langchain-openai
+ibm-watsonx-ai
+docling
+chromadb
+rank_bm25
+pypdf
+pydantic-settings
