@@ -14,7 +14,8 @@ class RetrieverBuilder:
     def __init__(self):
         """Initialize the retriever builder with embeddings."""
         embed_params = {
-            EmbedTextParamsMetaNames.TRUNCATE_INPUT_TOKENS: 3,
+            # 512 tokens is the most this embedding model accepts
+            EmbedTextParamsMetaNames.TRUNCATE_INPUT_TOKENS: 512,
             EmbedTextParamsMetaNames.RETURN_OPTIONS: {"input_text": True},
         }
 
