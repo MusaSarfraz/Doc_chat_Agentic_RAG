@@ -8,6 +8,7 @@ logger = logging.getLogger(__name__)
 
 credentials = Credentials(
     url="https://us-south.ml.cloud.ibm.com",
+    api_key=settings.WATSONX_APIKEY,
 )
 client = APIClient(credentials)
 
@@ -18,7 +19,7 @@ class RelevanceChecker:
         self.model = ModelInference(
             model_id="ibm/granite-4-h-small",
             credentials=credentials,
-            project_id="skills-network",
+            project_id=settings.WATSONX_PROJECT_ID,
             params={"temperature": 0, "max_tokens": 10},
         )
 

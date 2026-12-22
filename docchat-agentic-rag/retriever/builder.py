@@ -21,8 +21,9 @@ class RetrieverBuilder:
         watsonx_embedding = WatsonxEmbeddings(
             model_id="ibm/slate-125m-english-rtrvr-v2",
             url="https://us-south.ml.cloud.ibm.com",
-            project_id="skills-network",
+            project_id=settings.WATSONX_PROJECT_ID,
             params=embed_params,
+            **({"apikey": settings.WATSONX_APIKEY} if settings.WATSONX_APIKEY else {}),
         )
         self.embeddings = watsonx_embedding
 

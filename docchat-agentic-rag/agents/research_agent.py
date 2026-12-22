@@ -7,6 +7,7 @@ import json
 
 credentials = Credentials(
     url="https://us-south.ml.cloud.ibm.com",
+    api_key=settings.WATSONX_APIKEY,
 )
 client = APIClient(credentials)
 
@@ -18,7 +19,7 @@ class ResearchAgent:
         self.model = ModelInference(
             model_id="ibm/granite-4-h-small",
             credentials=credentials,
-            project_id="skills-network",
+            project_id=settings.WATSONX_PROJECT_ID,
             params={
                 "max_tokens": 300,   # Adjust based on desired response length
                 "temperature": 0.3,  # Lower values make output more deterministic

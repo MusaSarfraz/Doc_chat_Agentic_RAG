@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic_settings import BaseSettings
 from .constants import MAX_FILE_SIZE, MAX_TOTAL_SIZE, ALLOWED_TYPES
 
@@ -8,6 +10,10 @@ class Settings(BaseSettings):
     MAX_FILE_SIZE: int = MAX_FILE_SIZE
     MAX_TOTAL_SIZE: int = MAX_TOTAL_SIZE
     ALLOWED_TYPES: list = ALLOWED_TYPES
+
+    # IBM watsonx. The Skills Network lab needs no key; elsewhere set both in .env
+    WATSONX_APIKEY: Optional[str] = None
+    WATSONX_PROJECT_ID: str = "skills-network"
 
     # Database settings
     CHROMA_DB_PATH: str = "./chroma_db"
