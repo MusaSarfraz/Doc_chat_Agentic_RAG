@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from langchain_community.vectorstores import Chroma
 from langchain_openai import OpenAIEmbeddings
 from ibm_watsonx_ai.metanames import EmbedTextParamsMetaNames
@@ -31,11 +33,12 @@ class RetrieverBuilder:
     def build_hybrid_retriever(self, docs):
         """Build a hybrid retriever using BM25 and vector-based retrieval."""
         try:
-            # Create Chroma vector store
+            # Each set of uploads gets its own in-memory collection, so answers
+            # never include text from documents uploaded earlier.
             vector_store = Chroma.from_documents(
                 documents=docs,
                 embedding=self.embeddings,
-                persist_directory=settings.CHROMA_DB_PATH,
+                collection_name=f"docs-{uuid4().hex}",
             )
             logger.info("Vector store created successfully.")
 

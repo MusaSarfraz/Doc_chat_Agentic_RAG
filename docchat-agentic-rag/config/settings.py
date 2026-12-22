@@ -15,10 +15,6 @@ class Settings(BaseSettings):
     WATSONX_APIKEY: Optional[str] = None
     WATSONX_PROJECT_ID: str = "skills-network"
 
-    # Database settings
-    CHROMA_DB_PATH: str = "./chroma_db"
-    CHROMA_COLLECTION_NAME: str = "documents"
-
     # Retrieval settings
     VECTOR_SEARCH_K: int = 10
     HYBRID_RETRIEVER_WEIGHTS: list = [0.4, 0.6]
